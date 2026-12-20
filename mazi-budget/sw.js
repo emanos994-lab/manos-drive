@@ -1,4 +1,4 @@
-const CACHE='mazi-budget-simple-v85';
+const CACHE='mazi-budget-simple-v86';
 const ASSETS=['./index-v60.html','./index.html','./manifest.webmanifest','./firebase-config-fix.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{await Promise.allSettled(ASSETS.map(a=>c.add(a)));await self.skipWaiting()})));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mazi-budget-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
